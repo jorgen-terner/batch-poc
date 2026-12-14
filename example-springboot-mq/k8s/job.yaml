@@ -1,0 +1,42 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: example-springboot-mq
+  labels:
+    app: example-springboot-mq
+spec:
+  backoffLimit: 3
+  activeDeadlineSeconds: 3600
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels:
+        app: example-springboot-mq
+    spec:
+      restartPolicy: Never
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: example-springboot-mq
+          image: image-registry.openshift-image-registry.svc:5000/dev252/example-springboot-mq:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: example-springboot-mq
+            - secretRef:
+                name: example-springboot-mq
+          env:
+            - name: JOB_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: SPRING_BATCH_JDBC_INITIALIZE_SCHEMA
+              value: embedded
+          args:
+            - "--run.id=$(JOB_NAME)"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi

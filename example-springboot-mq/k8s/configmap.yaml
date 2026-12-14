@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: example-springboot-mq
+data:
+  IBM_MQ_QUEUE_MANAGER: "QM1"
+  IBM_MQ_CHANNEL: "BATCH.SVRCONN"
+  IBM_MQ_CONN_NAME: "mq-primary.mq.svc(1414),mq-secondary.mq.svc(1414)"
+  IBM_MQ_APPLICATION_NAME: "example-springboot-mq"
+  IBM_MQ_RECONNECT_TIMEOUT: "300"
+  IBM_MQ_SOURCE_QUEUE: "EXAMPLE.IN"
+  IBM_MQ_TARGET_QUEUE: "EXAMPLE.OUT"
+  MQ_RECEIVE_TIMEOUT_MS: "5000"
+  MQ_MAX_MESSAGES: "10000"
